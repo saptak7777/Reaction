@@ -1,0 +1,18 @@
+bindings:
+  Jump:
+    - input: !Key KeySpace
+    - input: !GamepadButton South # A/Cross
+  MoveX:
+    - input: !Key KeyD
+      scale: 1.0
+    - input: !Key KeyA
+      scale: -1.0
+    - input: !GamepadAxis LeftStickX
+  MoveY:
+    - input: !Key KeyW
+      scale: 1.0
+    - input: !Key KeyS
+      scale: -1.0
+    - input: !GamepadAxis LeftStickY
+  Attack:
+    - input: !MouseButton Left

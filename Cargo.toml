@@ -1,0 +1,39 @@
+[package]
+name = "reaction"
+version = "0.0.1"
+edition = "2021"
+license = "Apache-2.0"
+authors = ["Saptak Santra"]
+description = "Universal low-latency input handling for game engines"
+repository = "https://github.com/yourorg/reaction"
+documentation = "https://docs.rs/reaction"
+readme = "README.md"
+keywords = ["input", "gaming", "latency", "realtime", "optimization"]
+categories = ["game-engines", "game-development", "no-std"]
+
+[dependencies]
+archetype_ecs = "1.1"
+parking_lot = "0.12"
+log = "0.4"
+serde = { version = "1.0", features = ["derive"], optional = true }
+serde_yaml = { version = "0.9", optional = true }
+serde_json = { version = "1.0", optional = true }
+gilrs = { version = "0.10", optional = true }
+
+[dev-dependencies]
+criterion = "0.5"
+
+[[bench]]
+name = "state_queries"
+harness = false
+
+[features]
+default = ["std", "gamepad-support"]
+std = []
+gamepad-support = ["dep:gilrs"]
+config-files = ["dep:serde", "dep:serde_yaml", "dep:serde_json"]
+
+
+
+[lib]
+path = "src/lib.rs"
